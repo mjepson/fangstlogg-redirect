@@ -2,29 +2,108 @@
 <html lang="nb">
 <head>
   <meta charset="UTF-8">
-  <title>Speylog</title>
-  <meta http-equiv="refresh" content="0; url=https://app.speylog.com/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speylog — Vi har flyttet</title>
+  <meta name="theme-color" content="#0f1a17">
   <link rel="manifest" href="/manifest.json">
-  <script>
-    // Avregistrer eksisterende service workers og rens cache før redirect
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(regs => {
-        regs.forEach(reg => reg.unregister());
-      });
+  <meta http-equiv="refresh" content="3; url=https://app.speylog.com/">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background:linear-gradient(180deg,#0f1a17,#162320);
+      color:#e8f0ec;
+      font-family:'Outfit',-apple-system,sans-serif;
+      display:grid;
+      place-items:center;
+      padding:24px;
+      text-align:center;
     }
-    if ('caches' in window) {
-      caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+    .wrap{max-width:380px}
+    .icon{
+      width:72px;height:72px;
+      border-radius:18px;
+      background:#1c3a2e;
+      color:#5ee6a0;
+      display:grid;place-items:center;
+      margin:0 auto 24px;
+      box-shadow:0 20px 50px rgba(94,230,160,0.15),0 0 0 1px #2a4038;
     }
-    // Redirect etter en kort delay så cache-rensingen får tid
-    setTimeout(() => {
-      window.location.replace('https://app.speylog.com' + window.location.pathname + window.location.search + window.location.hash);
-    }, 200);
-  </script>
+    h1{
+      font-size:24px;
+      font-weight:500;
+      color:#e8f0ec;
+      margin-bottom:10px;
+      letter-spacing:-0.01em;
+    }
+    .accent{color:#5ee6a0}
+    p{
+      font-size:15px;
+      color:#9bb5a8;
+      line-height:1.55;
+      margin-bottom:24px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#5ee6a0;
+      color:#0f1a17;
+      padding:12px 22px;
+      border-radius:12px;
+      font-size:15px;
+      font-weight:500;
+      text-decoration:none;
+      transition:background .2s;
+    }
+    .btn:hover{background:#75edae}
+    .hint{
+      margin-top:20px;
+      font-size:12px;
+      color:#5f7d6e;
+      line-height:1.5;
+    }
+  </style>
 </head>
-<body style="background:#0f1a17;color:#e8f0ec;font-family:-apple-system,sans-serif;display:grid;place-items:center;height:100vh;margin:0;text-align:center;padding:20px">
-  <div>
-    <p style="color:#5ee6a0;font-size:18px;margin-bottom:8px">Speylog har flyttet</p>
-    <p style="color:#9bb5a8">Sender deg til <a href="https://app.speylog.com" style="color:#5ee6a0">app.speylog.com</a>...</p>
+<body>
+  <div class="wrap">
+    <div class="icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"/>
+        <path d="m12 5 7 7-7 7"/>
+      </svg>
+    </div>
+    <h1>Fangstlogg heter nå <span class="accent">Speylog</span></h1>
+    <p>Vi har flyttet til <strong style="color:#e8f0ec">app.speylog.com</strong>. Du sendes videre om et øyeblikk.</p>
+    <a href="https://app.speylog.com/" class="btn">
+      Åpne Speylog
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <p class="hint">Tips: legg til Speylog på hjemskjermen fra app.speylog.com for å få ikonet oppdatert.</p>
   </div>
+
+  <script>
+    // Rydd opp gammel service worker og cache før redirect
+    (async function() {
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (e) {
+        // Ignorer feil — vi redirecter uansett
+      }
+      // Redirect med bevaring av path/query/hash, etter kort delay så cleanup får tid
+      setTimeout(function() {
+        var target = 'https://app.speylog.com' + window.location.pathname + window.location.search + window.location.hash;
+        window.location.replace(target);
+      }, 1500);
+    })();
+  </script>
 </body>
 </html>
