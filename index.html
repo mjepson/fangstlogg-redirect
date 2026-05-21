@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <title>Speylog</title>
+  <meta http-equiv="refresh" content="0; url=https://app.speylog.com/">
+  <link rel="manifest" href="/manifest.json">
+  <script>
+    // Avregistrer eksisterende service workers og rens cache før redirect
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(reg => reg.unregister());
+      });
+    }
+    if ('caches' in window) {
+      caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+    }
+    // Redirect etter en kort delay så cache-rensingen får tid
+    setTimeout(() => {
+      window.location.replace('https://app.speylog.com' + window.location.pathname + window.location.search + window.location.hash);
+    }, 200);
+  </script>
+</head>
+<body style="background:#0f1a17;color:#e8f0ec;font-family:-apple-system,sans-serif;display:grid;place-items:center;height:100vh;margin:0;text-align:center;padding:20px">
+  <div>
+    <p style="color:#5ee6a0;font-size:18px;margin-bottom:8px">Speylog har flyttet</p>
+    <p style="color:#9bb5a8">Sender deg til <a href="https://app.speylog.com" style="color:#5ee6a0">app.speylog.com</a>...</p>
+  </div>
+</body>
+</html>

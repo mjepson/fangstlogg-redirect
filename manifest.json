@@ -1,0 +1,9 @@
+{
+  "name": "Speylog",
+  "short_name": "Speylog",
+  "start_url": "https://app.speylog.com/",
+  "scope": "https://app.speylog.com/",
+  "display": "standalone",
+  "background_color": "#0f1a17",
+  "theme_color": "#0f1a17"
+}
